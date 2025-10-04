@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftSphere Community</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header id="header" class="header hidden">
+        <nav class="nav">
+            <div class="nav__brand">
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/2a789ab5-8bbe-437c-a949-3caf60d03fb2.png" alt="CraftSphere Logo" class="nav__logo">
+                <h2>CraftSphere</h2>
+            </div>
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="#/home" class="nav__link">Home</a></li>
+                <li><a href="#/my-products" class="nav__link">My Products</a></li>
+                <li><a href="#/new-product" class="nav__link">Add Product</a></li>
+                <li><a href="#/account" class="nav__link">Account</a></li>
+                <li><a href="#/inbox" class="nav__link">Inbox</a></li>
+                <li><a href="#/dashboard" class="nav__link">Dashboard</a></li>
+                <li><button id="logoutBtn" class="btn btn--outline btn--sm">Logout</button></li>
+            </ul>
+            <button class="nav__toggle" id="navToggle">☰</button>
+        </nav>
+    </header>
+
+    <main id="app">
+        <!-- Landing Page -->
+        <section id="landing-page" class="page landing">
+            <div class="landing__content">
+                <div class="landing__hero">
+                    <!-- Group 5 - CraftSphere Logo -->
+                    <div class="craftsphere-logo">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/2a789ab5-8bbe-437c-a949-3caf60d03fb2.png" alt="CraftSphere Logo">
+                    </div>
+                    <h1 class="landing__title">CraftSphere</h1>
+                    <p class="landing__subtitle">Community</p>
+                    <p class="landing__description">Digital Marketplace for Local Artisans</p>
+                </div>
+                <div class="landing__actions">
+                    <button class="btn btn--primary btn--lg" onclick="navigateTo('/welcome')">Login</button>
+                    <button class="btn btn--outline btn--lg" onclick="navigateTo('/signup')">Sign Up</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome/Onboarding Page -->
+        <section id="welcome-page" class="page welcome hidden">
+            <div class="card welcome__card">
+                <button class="back-btn" onclick="navigateTo('/landing')">&lt;</button>
+                <div class="welcome__content">
+                    <div class="welcome__illustration">
+                        <div class="illustration">
+                            <div class="person-crafting">👨‍🎨</div>
+                        </div>
+                    </div>
+                    <h2 class="welcome__title">Sign up to discover, share, and sell beautiful handmade crafts.</h2>
+                    <div class="welcome__actions">
+                        <button class="btn btn--secondary btn--full" onclick="navigateTo('/login')">Login</button>
+                        <button class="btn btn--primary btn--full" onclick="navigateTo('/signup')">Sign Up</button>
+                    </div>
+                    <p class="welcome__footer">Digital Marketplace for Local Artisans</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page auth hidden">
+            <div class="card auth__card">
+                <button class="back-btn" onclick="navigateTo('/welcome')">&lt;</button>
+                <div class="auth__content">
+                    <div class="auth__header">
+                        <h2>Hello!</h2>
+                        <p class="auth__subtitle">Welcome to <span class="brand-text">CraftSphere</span></p>
+                    </div>
+                    <form id="loginForm" class="auth__form">
+                        <div class="form-group">
+                            <input type="email" id="loginEmail" class="form-input" placeholder="email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="loginPassword" class="form-input" placeholder="password" required>
+                        </div>
+                        <a href="#" class="auth__forgot">forgot password?</a>
+                        <button type="submit" class="btn btn--primary btn--full">Login</button>
+                    </form>
+                    <div class="auth__divider">
+                        <span>or</span>
+                    </div>
+                    <div class="auth__social">
+                        <button class="btn btn--social">
+                            <span class="social-icon">🍎</span>
+                        </button>
+                        <button class="btn btn--social">
+                            <span class="social-icon">👤</span>
+                        </button>
+                        <button class="btn btn--social">
+                            <span class="social-icon">🌐</span>
+                        </button>
+                    </div>
+                    <p class="auth__switch">Don't have account? <a href="#" onclick="navigateTo('/signup')">Sign Up</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign Up Page -->
+        <section id="signup-page" class="page auth hidden">
+            <div class="card auth__card">
+                <button class="back-btn" onclick="navigateTo('/welcome')">&lt;</button>
+                <div class="auth__content">
+                    <div class="auth__header">
+                        <h2>Sign Up</h2>
+                    </div>
+                    <form id="signupForm" class="auth__form">
+                        <div class="form-group">
+                            <input type="email" id="signupEmail" class="form-input" placeholder="email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="signupPassword" class="form-input" placeholder="password" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="confirmPassword" class="form-input" placeholder="confirm password" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" class="form-input" placeholder="phone">
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Page -->
+        <section id="home-page" class="page home hidden">
+            <div class="card home__card">
+                <div class="home__header">
+                    <div class="home__brand">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/2a789ab5-8bbe-437c-a949-3caf60d03fb2.png" alt="CraftSphere Logo" class="home__logo">
+                        <span class="home__title">CraftSphere</span>
+                    </div>
+                    <div class="home__actions">
+                        <button class="btn btn--icon">🔍</button>
+                        <button class="btn btn--icon">📄</button>
+                    </div>
+                </div>
+                <div class="home__categories">
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="home__section">
+                    <div class="section-header">
+                        <h3>Artisan Picks</h3>
+                        <button class="btn btn--text">View all</button>
+                    </div>
+                    <div class="featured-product">
+                        <img src="https://via.placeholder.com/300x200/f0f0f0/333?text=Handmade+Portrait" alt="Featured Product" class="featured-product__image">
+                        <div class="featured-product__info">
+                            <h4>Handmade Portrait</h4>
+                            <p class="price">₹1,699</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Products Page -->
+        <section id="my-products-page" class="page products hidden">
+            <div class="card products__card">
+                <div class="page-header">
+                    <button class="back-btn" onclick="navigateTo('/home')">&lt;</button>
+                    <h2>MY PRODUCTS</h2>
+                </div>
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="products">PRODUCTS</button>
+                        <button class="tab" data-tab="earnings">EARNINGS</button>
+                    </div>
+                </div>
+                <div class="products-list" id="productsList">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+                <button class="btn btn--text products__view-all">All Products</button>
+            </div>
+        </section>
+
+        <!-- New Product Page -->
+        <section id="new-product-page" class="page new-product hidden">
+            <div class="card new-product__card">
+                <div class="page-header">
+                    <button class="back-btn" onclick="navigateTo('/my-products')">&lt;</button>
+                    <h2>New Product</h2>
+                    <button class="btn btn--icon">+</button>
+                </div>
+                <form id="newProductForm" class="new-product__form">
+                    <div class="image-upload" id="imageUpload">
+                        <div class="image-placeholder">
+                            <span>📷</span>
+                            <p>Tap to add photo</p>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--secondary btn--full">Upload Photo</button>
+                        <button type="button" class="btn btn--outline btn--full">Take Photo</button>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="productName" class="form-input" placeholder="Name of Item" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="productDescription" class="form-input form-textarea" placeholder="Description" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-group--half">
+                            <input type="number" id="productPrice" class="form-input" placeholder="Price" required>
+                        </div>
+                        <div class="form-group form-group--half">
+                            <select id="productCategory" class="form-input" required>
+                                <option value="">Category</option>
+                                <option value="Crochets">Crochets</option>
+                                <option value="Decors">Decors</option>
+                                <option value="Gifts">Gifts</option>
+                                <option value="Wearables">Wearables</option>
+                                <option value="Portraits">Portraits</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--danger btn--full">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- My Account Page -->
+        <section id="account-page" class="page account hidden">
+            <div class="card account__card">
+                <div class="page-header">
+                    <button class="back-btn" onclick="navigateTo('/home')">&lt;</button>
+                    <h2>MY ACCOUNT</h2>
+                </div>
+                <div class="account__profile">
+                    <div class="profile-info">
+                        <img src="https://via.placeholder.com/60x60/e0e0e0/333?text=MS" alt="Profile" class="profile-avatar">
+                        <div class="profile-details">
+                            <h3>Madhu shree S</h3>
+                            <p>Specialized in handmade crafts</p>
+                            <div class="profile-badges">
+                                <span class="badge badge--success">Beginner</span>
+                                <span class="badge badge--primary">Best Product</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="reviews">Reviews</button>
+                        <button class="tab" data-tab="products">Products</button>
+                        <button class="tab" data-tab="inbox">Inbox</button>
+                    </div>
+                </div>
+                <div class="account__content">
+                    <div class="time-filter">
+                        <select class="form-input">
+                            <option>all time</option>
+                            <option>last month</option>
+                            <option>last week</option>
+                        </select>
+                    </div>
+                    <div class="reviews-list" id="reviewsList">
+                        <!-- Reviews will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inbox Page -->
+        <section id="inbox-page" class="page inbox hidden">
+            <div class="card inbox__card">
+                <div class="page-header">
+                    <button class="back-btn" onclick="navigateTo('/account')">&lt;</button>
+                    <h2>INBOX</h2>
+                </div>
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="customers">CUSTOMERS</button>
+                        <button class="tab" data-tab="info">INFO</button>
+                        <button class="tab" data-tab="status">STATUS</button>
+                    </div>
+                </div>
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page dashboard hidden">
+            <div class="card dashboard__card">
+                <div class="page-header">
+                    <button class="back-btn" onclick="navigateTo('/home')">&lt;</button>
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="dashboard__stats">
+                    <div class="stat-card">
+                        <h3>Total Customer</h3>
+                        <div class="chart-container">
+                            <div class="donut-chart" id="customerChart">
+                                <div class="chart-center">
+                                    <span class="chart-number">245</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color legend-color--new"></span>
+                                <span>New customers</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color legend-color--returning"></span>
+                                <span>Returning customers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard__section">
+                    <h3>Pending Orders</h3>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be populated by JavaScript -->
+                    </div>
+                    <button class="btn btn--text">Load more</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
